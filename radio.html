@@ -17,7 +17,6 @@
   --bg: #080808;
   --panel: #151010;
   --red: #8b0000;
-  --red-light: #b32626;
   --text: #eee8e8;
   --muted: #b8aaaa;
   --border: #492020;
@@ -48,14 +47,9 @@ header h1 {
   margin: 0 0 12px;
 }
 
-header p {
-  color: var(--muted);
-  margin: 7px;
-}
+header p { color: var(--muted); margin: 7px; }
 
-a {
-  color: #d7aaaa;
-}
+a { color: #d7aaaa; }
 
 .home-link {
   display: inline-block;
@@ -258,9 +252,17 @@ function showMessage(id, message) {
   document.getElementById(id).textContent = message;
 }
 
+// Macht aus dem Dateinamen einen schönen Songtitel.
+function formatSongName(filename) {
+  return filename
+    .replace(/^\d{13}-/, "")
+    .replace(/\.[^/.]+$/, "")
+    .replace(/_/g, " ")
+    .trim();
+}
+
 function updateTeamView(user) {
   const isTeam = !!user && user.id === TEAM_UID;
-
   document.getElementById("login-area").classList.toggle("hidden", isTeam);
   document.getElementById("team-area").classList.toggle("hidden", !isTeam);
 }
@@ -350,6 +352,7 @@ async function loadSongs() {
     if (!signedError && signed?.signedUrl) {
       songs.push({
         name: file.name,
+        displayName: formatSongName(file.name),
         url: signed.signedUrl
       });
     }
@@ -372,7 +375,7 @@ function renderSongs() {
 
     const name = document.createElement("span");
     name.className = "song-name";
-    name.textContent = song.name;
+    name.textContent = song.displayName;
 
     const button = document.createElement("button");
     button.textContent = "▶ Anhören";
@@ -390,7 +393,7 @@ async function playSong(index) {
   const song = songs[currentIndex];
 
   audio.src = song.url;
-  currentSong.textContent = "♪ " + song.name;
+  currentSong.textContent = "♪ " + song.displayName;
 
   try {
     await audio.play();
