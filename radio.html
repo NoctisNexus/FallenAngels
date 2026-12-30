@@ -20,6 +20,7 @@
 
 body {
     margin: 0;
+    padding: 25px 12px;
     background: #080808;
     color: #ececec;
     font-family: 'Cormorant Garamond', serif;
@@ -27,66 +28,42 @@ body {
     text-align: center;
 }
 
-header {
-    position: relative;
-    min-height: 190px;
-    padding: 30px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background:
-        linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.82)),
-        url('banner.png') center center / contain no-repeat;
-    background-color: #080808;
-    border-bottom: 1px solid #650000;
-    box-shadow: 0 5px 25px rgba(0,0,0,.8);
-}
-
-header h1 {
-    margin: 0;
-    font-family: 'UnifrakturCook', cursive;
-    font-size: clamp(30px, 5vw, 48px);
-    color: #f0e8e8;
-    font-weight: 700;
-    text-shadow: 0 3px 12px #000;
-}
-
-header p {
-    margin: 12px 0 0;
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: #d3baba;
-    text-shadow: 0 2px 8px #000;
-}
-
-.header-line {
-    width: 140px;
-    height: 2px;
-    margin-top: 22px;
-    background: #8b0000;
-    box-shadow: 0 0 12px #8b0000;
-}
-
+/* Gesamte Radiofläche mit Banner als Hintergrund */
 main {
-    width: min(92%, 760px);
-    margin: 35px auto;
-}
-
-.radio-box {
-    margin-bottom: 25px;
-    padding: 27px;
-    background: linear-gradient(145deg, #232323, #111);
-    border: 1px solid #383030;
+    width: min(94%, 760px);
+    margin: 0 auto;
+    padding: 25px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,.68),
+            rgba(0,0,0,.82)
+        ),
+        url('banner.png') center center / 100% 100% no-repeat;
+    border: 1px solid #650000;
     border-radius: 12px;
-    box-shadow: 0 0 22px rgba(0,0,0,.65);
+    box-shadow: 0 0 30px rgba(0,0,0,.85);
 }
 
+/* Radio-Bereiche */
+.radio-box {
+    margin-bottom: 24px;
+    padding: 27px;
+    background: rgba(10,10,10,.88);
+    border: 1px solid #493030;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(0,0,0,.7);
+}
+
+.radio-box:last-child {
+    margin-bottom: 0;
+}
+
+/* Verschnörkelte Überschriften */
 h2, h3 {
     font-family: 'UnifrakturCook', cursive;
     font-weight: 700;
-    color: #e8dddd;
+    color: #eadede;
+    text-shadow: 0 2px 8px #000;
 }
 
 h2 {
@@ -116,11 +93,12 @@ p {
 }
 
 #current-song {
-    color: #d6caca;
+    color: #e0d2d2;
     font-size: 22px;
     overflow-wrap: anywhere;
 }
 
+/* Buttons */
 button {
     margin: 7px;
     padding: 12px 21px;
@@ -146,12 +124,13 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* Team-Login und Upload */
 #team-login,
 #team-upload-section {
     margin: 18px 0;
     padding: 20px;
-    background: #101010;
-    border: 1px solid #383030;
+    background: rgba(0,0,0,.75);
+    border: 1px solid #493030;
     border-radius: 10px;
 }
 
@@ -186,6 +165,7 @@ input[type="file"] {
     overflow-wrap: anywhere;
 }
 
+/* Playlist */
 .song-list {
     margin-top: 18px;
     text-align: left;
@@ -198,7 +178,7 @@ input[type="file"] {
     gap: 12px;
     margin: 10px 0;
     padding: 12px 15px;
-    background: linear-gradient(120deg, #202020, #111);
+    background: rgba(20,20,20,.92);
     border: 1px solid #353535;
     border-left: 3px solid #650000;
     border-radius: 6px;
@@ -217,30 +197,29 @@ input[type="file"] {
     font-size: 12px;
 }
 
+/* Audioplayer */
 audio {
     width: 100%;
     margin-top: 25px;
     accent-color: #8b0000;
 }
 
-hr {
-    height: 1px;
-    margin: 30px 0;
-    border: 0;
-    background: linear-gradient(to right, transparent, #6b1717, transparent);
-}
-
+/* Fußbereich */
 footer {
-    padding: 25px 15px 35px;
+    padding: 25px 15px 15px;
     color: #888;
     font-size: 16px;
     letter-spacing: 1px;
 }
 
 @media (max-width: 520px) {
-    header {
-        min-height: 160px;
-        padding: 25px 15px;
+    body {
+        padding: 12px 6px;
+    }
+
+    main {
+        width: 100%;
+        padding: 12px;
     }
 
     .radio-box {
@@ -255,17 +234,19 @@ footer {
     .song button {
         align-self: flex-start;
     }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    h3 {
+        font-size: 26px;
+    }
 }
 </style>
 </head>
 
 <body>
-
-<header>
-    <h1>FallenAngels</h1>
-    <p>KI RADIO BIELEFELD</p>
-    <div class="header-line"></div>
-</header>
 
 <main>
 
