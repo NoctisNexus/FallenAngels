@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -28,7 +27,6 @@ body {
     text-align: center;
 }
 
-/* Gesamte Radiofläche – ohne Banner */
 main {
     width: min(94%, 760px);
     margin: 0 auto;
@@ -39,7 +37,6 @@ main {
     box-shadow: 0 0 30px rgba(0,0,0,.85);
 }
 
-/* Kopfbereich */
 .radio-header {
     padding: 18px 10px 28px;
     margin-bottom: 20px;
@@ -71,7 +68,28 @@ main {
     text-shadow: 0 2px 8px #000;
 }
 
-/* Radio-Bereiche */
+/* Homepage-Link */
+.homepage-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 22px;
+    background: #161616;
+    color: #eadede;
+    border: 1px solid #8b0000;
+    border-radius: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.homepage-link:hover {
+    background: #650000;
+    border-color: #b00000;
+    box-shadow: 0 0 13px rgba(139,0,0,.45);
+}
+
 .radio-box {
     margin-bottom: 24px;
     padding: 27px;
@@ -124,7 +142,6 @@ p {
     overflow-wrap: anywhere;
 }
 
-/* Buttons */
 button {
     margin: 7px;
     padding: 12px 21px;
@@ -150,7 +167,6 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* Login und Upload */
 #team-login,
 #team-upload-section {
     margin: 18px 0;
@@ -191,7 +207,6 @@ input[type="file"] {
     overflow-wrap: anywhere;
 }
 
-/* Playlist */
 .song-list {
     margin-top: 18px;
     text-align: left;
@@ -223,14 +238,12 @@ input[type="file"] {
     font-size: 12px;
 }
 
-/* Audioplayer */
 audio {
     width: 100%;
     margin-top: 25px;
     accent-color: #8b0000;
 }
 
-/* Fußbereich */
 footer {
     padding: 25px 15px 15px;
     color: #888;
@@ -287,6 +300,11 @@ footer {
     <header class="radio-header">
         <h1>FallenAngels</h1>
         <p class="subtitle">KI RADIO BIELEFELD</p>
+
+        <a href="https://noctisnexus.github.io/FallenAngels/"
+           class="homepage-link">
+            ← Zur FallenAngels Homepage
+        </a>
     </header>
 
     <section class="radio-box">
