@@ -29,15 +29,16 @@ body {
 
 header {
     position: relative;
-    min-height: 250px;
-    padding: 45px 20px;
+    min-height: 190px;
+    padding: 30px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background:
         linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.82)),
-        url('banner.png') center center / cover no-repeat;
+        url('banner.png') center center / contain no-repeat;
+    background-color: #080808;
     border-bottom: 1px solid #650000;
     box-shadow: 0 5px 25px rgba(0,0,0,.8);
 }
@@ -238,8 +239,8 @@ footer {
 
 @media (max-width: 520px) {
     header {
-        min-height: 200px;
-        padding: 35px 15px;
+        min-height: 160px;
+        padding: 25px 15px;
     }
 
     .radio-box {
