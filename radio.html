@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FallenAngels – KI Radio</title>
+<title>FallenAngels – KI Radio Bielefeld</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -28,20 +28,45 @@ body {
     text-align: center;
 }
 
-/* Gesamte Radiofläche mit Banner als Hintergrund */
+/* Gesamte Radiofläche mit Hintergrundbanner */
 main {
     width: min(94%, 760px);
     margin: 0 auto;
     padding: 25px;
     background:
-        linear-gradient(
-            rgba(0,0,0,.68),
-            rgba(0,0,0,.82)
-        ),
+        linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.82)),
         url('banner.png') center center / 100% 100% no-repeat;
     border: 1px solid #650000;
     border-radius: 12px;
     box-shadow: 0 0 30px rgba(0,0,0,.85);
+}
+
+/* Kopfbereich mit beiden Schriftzügen */
+.radio-header {
+    padding: 18px 10px 28px;
+    margin-bottom: 20px;
+    background: rgba(0,0,0,.35);
+    border-bottom: 1px solid rgba(139,0,0,.65);
+}
+
+.radio-header h1 {
+    margin: 0;
+    color: #eadede;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(42px, 8vw, 66px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 3px 12px #000, 0 0 18px rgba(139,0,0,.35);
+}
+
+.radio-header .subtitle {
+    margin: 10px 0 0;
+    color: #d6baba;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 3vw, 18px);
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 8px #000;
 }
 
 /* Radio-Bereiche */
@@ -58,7 +83,6 @@ main {
     margin-bottom: 0;
 }
 
-/* Verschnörkelte Überschriften */
 h2, h3 {
     font-family: 'UnifrakturCook', cursive;
     font-weight: 700;
@@ -124,7 +148,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* Team-Login und Upload */
+/* Login und Upload */
 #team-login,
 #team-upload-section {
     margin: 18px 0;
@@ -222,6 +246,14 @@ footer {
         padding: 12px;
     }
 
+    .radio-header {
+        padding: 15px 5px 22px;
+    }
+
+    .radio-header .subtitle {
+        letter-spacing: 2px;
+    }
+
     .radio-box {
         padding: 20px 14px;
     }
@@ -249,6 +281,11 @@ footer {
 <body>
 
 <main>
+
+    <header class="radio-header">
+        <h1>FallenAngels</h1>
+        <p class="subtitle">KI RADIO BIELEFELD</p>
+    </header>
 
     <section class="radio-box">
         <h3>Radio-Team Zugang</h3>
@@ -443,6 +480,8 @@ document.getElementById("stop-radio").addEventListener("click", () => {
 });
 
 audio.addEventListener("ended", async () => {
+    if (!songs.length) return;
+
     currentIndex = (currentIndex + 1) % songs.length;
 
     await loadSongs();
