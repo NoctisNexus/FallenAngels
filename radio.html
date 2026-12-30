@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -64,7 +65,7 @@ a { color: #d7aaaa; }
 
 main {
   width: min(92%, 760px);
-  margin: 35px auto;
+  margin: 30px auto;
 }
 
 .panel {
@@ -136,9 +137,7 @@ input[type="file"] { font-size: 15px; }
   margin: 9px 0;
 }
 
-.song-name {
-  overflow-wrap: anywhere;
-}
+.song-name { overflow-wrap: anywhere; }
 
 .song button {
   flex-shrink: 0;
@@ -183,33 +182,12 @@ footer {
 
 <main>
 
+  <!-- RADIO TEAM GANZ OBEN -->
   <section class="panel">
-    <div id="radio-status" class="status">● OFF AIR</div>
-    <h2>Willkommen beim FallenAngels Radio</h2>
-    <p id="current-song">Bereit für Musik?</p>
-    <button id="start-radio">▶ Radio starten</button>
-    <button id="stop-radio">■ Radio stoppen</button>
-    <audio id="radio-audio" controls></audio>
-    <p class="message" id="player-message"></p>
-  </section>
+    <h2>Radio-Team</h2>
 
-  <section class="panel">
-    <h2>Unsere Playlist</h2>
-    <p>Entdecke die Musik unserer Community.</p>
-    <div id="song-list">Songs werden geladen ...</div>
-    <button id="refresh-button">Playlist aktualisieren</button>
-  </section>
-
-  <section class="panel">
-    <h2>KI-Durchsage</h2>
-    <p>Eine kleine Begrüßung aus unserem Radio.</p>
-    <button id="announcement-button">Durchsage abspielen</button>
-  </section>
-
-  <section class="panel">
-    <h2>Radio-Team Login</h2>
     <div id="login-area">
-      <p>Nur das Radio-Team kann sich anmelden.</p>
+      <p>Team-Anmeldung</p>
       <input id="email" type="email" placeholder="E-Mail-Adresse" autocomplete="username">
       <input id="password" type="password" placeholder="Passwort" autocomplete="current-password">
       <button id="login-button">Anmelden</button>
@@ -217,13 +195,39 @@ footer {
     </div>
 
     <div id="team-area" class="hidden">
-      <p>Du bist als Radio-Team angemeldet.</p>
+      <p>Willkommen im Radio-Team!</p>
       <h3>Eigene Musik hochladen</h3>
       <input id="song-upload" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/flac">
       <button id="upload-button">Song hochladen</button>
       <p class="message" id="upload-message"></p>
       <button id="logout-button">Abmelden</button>
     </div>
+  </section>
+
+  <!-- RADIO PLAYER -->
+  <section class="panel">
+    <div id="radio-status" class="status">● OFF AIR</div>
+    <h2>FallenAngels Radio</h2>
+    <p id="current-song">Bereit für Musik?</p>
+    <button id="start-radio">▶ Radio starten</button>
+    <button id="stop-radio">■ Radio stoppen</button>
+    <audio id="radio-audio" controls></audio>
+    <p class="message" id="player-message"></p>
+  </section>
+
+  <!-- PLAYLIST -->
+  <section class="panel">
+    <h2>Unsere Playlist</h2>
+    <p>Entdecke die Musik unserer Community.</p>
+    <div id="song-list">Songs werden geladen ...</div>
+    <button id="refresh-button">Playlist aktualisieren</button>
+  </section>
+
+  <!-- DURCHSAGE -->
+  <section class="panel">
+    <h2>KI-Durchsage</h2>
+    <p>Eine kleine Begrüßung aus unserem Radio.</p>
+    <button id="announcement-button">Durchsage abspielen</button>
   </section>
 
 </main>
@@ -252,10 +256,9 @@ function showMessage(id, message) {
   document.getElementById(id).textContent = message;
 }
 
-// Macht aus dem Dateinamen einen schönen Songtitel.
 function formatSongName(filename) {
   return filename
-    .replace(/^\d{13}-/, "")
+    .replace(/^\d{13}[-_]/, "")
     .replace(/\.[^/.]+$/, "")
     .replace(/_/g, " ")
     .trim();
