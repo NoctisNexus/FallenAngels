@@ -28,24 +28,26 @@ body {
     text-align: center;
 }
 
-/* Gesamte Radiofläche mit Hintergrundbanner */
+/* Gesamte Radiofläche – ohne Banner */
 main {
     width: min(94%, 760px);
     margin: 0 auto;
     padding: 25px;
-    background:
-        linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.82)),
-        url('banner.png') center center / 100% 100% no-repeat;
+    background: #080808;
     border: 1px solid #650000;
     border-radius: 12px;
     box-shadow: 0 0 30px rgba(0,0,0,.85);
 }
 
-/* Kopfbereich mit beiden Schriftzügen */
+/* Kopfbereich */
 .radio-header {
     padding: 18px 10px 28px;
     margin-bottom: 20px;
-    background: rgba(0,0,0,.35);
+    background: linear-gradient(
+        180deg,
+        rgba(40,0,0,.35),
+        rgba(0,0,0,0)
+    );
     border-bottom: 1px solid rgba(139,0,0,.65);
 }
 
@@ -73,7 +75,7 @@ main {
 .radio-box {
     margin-bottom: 24px;
     padding: 27px;
-    background: rgba(10,10,10,.88);
+    background: #111;
     border: 1px solid #493030;
     border-radius: 10px;
     box-shadow: 0 0 18px rgba(0,0,0,.7);
@@ -153,7 +155,7 @@ button:disabled {
 #team-upload-section {
     margin: 18px 0;
     padding: 20px;
-    background: rgba(0,0,0,.75);
+    background: #080808;
     border: 1px solid #493030;
     border-radius: 10px;
 }
@@ -202,7 +204,7 @@ input[type="file"] {
     gap: 12px;
     margin: 10px 0;
     padding: 12px 15px;
-    background: rgba(20,20,20,.92);
+    background: #171717;
     border: 1px solid #353535;
     border-left: 3px solid #650000;
     border-radius: 6px;
