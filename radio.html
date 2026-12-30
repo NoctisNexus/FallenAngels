@@ -1,92 +1,179 @@
-```html
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KI Radio Bielefeld – FallenAngels</title>
+<title>KI Radio – FallenAngels</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root {
+  --bg: #080808;
+  --panel: #151010;
+  --red: #8b0000;
+  --red-light: #b32626;
+  --text: #eee8e8;
+  --muted: #b8aaaa;
+  --border: #492020;
+}
+
 * { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    background: #090914;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #241010 0%, #080808 65%);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  text-align: center;
 }
 
 header {
-    padding: 35px 15px;
-    background: linear-gradient(135deg, #180d30, #35134c);
+  padding: 45px 18px 30px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #1b0909, #080808);
 }
 
-header h1 { font-size: 32px; margin: 0 0 10px; }
-header p { color: #d7c6ec; }
-
-.radio-box {
-    max-width: 650px;
-    margin: 35px auto;
-    padding: 25px;
-    background: #171526;
-    border: 1px solid #554078;
-    border-radius: 18px;
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 6vw, 43px);
+  letter-spacing: 3px;
+  margin: 0 0 12px;
 }
+
+header p {
+  color: var(--muted);
+  margin: 7px;
+}
+
+a {
+  color: #d7aaaa;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 9px 18px;
+  border-radius: 4px;
+}
+
+.home-link:hover { background: #351010; }
+
+main {
+  width: min(92%, 760px);
+  margin: 35px auto;
+}
+
+.panel {
+  background: linear-gradient(145deg, #1b1111, #100c0c);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 35px #0008;
+}
+
+h2, h3 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+}
+
+h2 { font-size: 23px; }
+h3 { font-size: 18px; }
 
 .status {
-    color: #ff5555;
-    font-weight: bold;
-    margin: 15px;
+  color: #d04a4a;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  margin: 12px;
 }
+
+.status.on { color: #8bc78b; }
 
 button {
-    background: #7c3aed;
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 10px;
-    cursor: pointer;
-    margin: 8px;
-    font-size: 16px;
+  background: linear-gradient(135deg, #690000, #a21c1c);
+  color: white;
+  border: 1px solid #bd5555;
+  padding: 12px 20px;
+  margin: 7px;
+  border-radius: 5px;
+  font-family: 'Cinzel', serif;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-button:hover { background: #9333ea; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:hover { background: #a52b2b; }
+button:disabled { opacity: .5; cursor: not-allowed; }
 
 input {
-    max-width: 100%;
-    margin: 8px;
-    padding: 10px;
-    border-radius: 8px;
+  display: block;
+  width: min(100%, 380px);
+  margin: 12px auto;
+  padding: 12px;
+  background: #090707;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 17px;
 }
 
-.song-list {
-    margin-top: 20px;
-    text-align: left;
-}
+input[type="file"] { font-size: 15px; }
 
 .song {
-    padding: 12px;
-    margin: 8px 0;
-    background: #252238;
-    border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: #211515;
+  border: 1px solid #382020;
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin: 9px 0;
 }
 
-#team-login, #team-upload-section {
-    margin: 20px 0;
-    padding: 18px;
-    background: #211b35;
-    border-radius: 12px;
+.song-name {
+  overflow-wrap: anywhere;
 }
 
-#team-upload-section { display: none; }
+.song button {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 9px 13px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.message {
+  color: var(--muted);
+  min-height: 24px;
+}
+
+.hidden { display: none !important; }
 
 footer {
-    padding: 30px;
-    color: #999;
+  padding: 28px 15px;
+  color: #8d7777;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+}
+
+@media(max-width: 480px) {
+  .panel { padding: 20px 13px; }
+  .song { align-items: flex-start; }
 }
 </style>
 </head>
@@ -94,66 +181,61 @@ footer {
 <body>
 
 <header>
-    <h1>📻 KI RADIO BIELEFELD</h1>
-    <p>Dein Radio. Deine Musik.</p>
-    <p>FallenAngels präsentiert</p>
+  <h1>KI RADIO BIELEFELD</h1>
+  <p>Dein Radio. Deine Musik.</p>
+  <p>FallenAngels präsentiert</p>
+  <a class="home-link" href="index.html">Zur FallenAngels Homepage</a>
 </header>
 
-<main class="radio-box">
+<main>
 
-    <div class="status" id="radio-status">🔴 OFF AIR</div>
-
-    <h2>🎵 Willkommen beim KI Radio</h2>
-    <p id="current-song">Bereit...</p>
-
-    <button id="start-radio">📻 Radio starten (Auto-Mix)</button>
-    <button id="stop-radio">⏹ Radio stoppen</button>
-
-    <hr>
-
-    <h3>🔐 Radio-Team Login</h3>
-
-    <div id="team-login">
-        <p>Nur das Radio-Team kann Songs hochladen.</p>
-        <input type="email" id="team-email" placeholder="E-Mail-Adresse">
-        <br>
-        <input type="password" id="team-password" placeholder="Passwort">
-        <br>
-        <button id="login-button">Anmelden</button>
-        <p id="login-status"></p>
-    </div>
-
-    <div id="team-upload-section">
-        <h3>📤 Song hochladen</h3>
-        <p>Nur angemeldete Teammitglieder können Songs einreichen.</p>
-
-        <input type="file" id="song-upload"
-            accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg">
-
-        <br>
-        <button id="upload-button">🚀 Song hochladen</button>
-        <button id="logout-button">Abmelden</button>
-        <p id="upload-status"></p>
-    </div>
-
-    <hr>
-
-    <h3>📢 KI-Durchsage</h3>
-    <button id="announcement-button">Durchsage testen</button>
-
-    <hr>
-
-    <h3>🎵 Eingereichte Songs</h3>
-    <div class="song-list" id="song-list">
-        Songs werden geladen...
-    </div>
-
+  <section class="panel">
+    <div id="radio-status" class="status">● OFF AIR</div>
+    <h2>Willkommen beim FallenAngels Radio</h2>
+    <p id="current-song">Bereit für Musik?</p>
+    <button id="start-radio">▶ Radio starten</button>
+    <button id="stop-radio">■ Radio stoppen</button>
     <audio id="radio-audio" controls></audio>
+    <p class="message" id="player-message"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Unsere Playlist</h2>
+    <p>Entdecke die Musik unserer Community.</p>
+    <div id="song-list">Songs werden geladen ...</div>
+    <button id="refresh-button">Playlist aktualisieren</button>
+  </section>
+
+  <section class="panel">
+    <h2>KI-Durchsage</h2>
+    <p>Eine kleine Begrüßung aus unserem Radio.</p>
+    <button id="announcement-button">Durchsage abspielen</button>
+  </section>
+
+  <section class="panel">
+    <h2>Radio-Team Login</h2>
+    <div id="login-area">
+      <p>Nur das Radio-Team kann sich anmelden.</p>
+      <input id="email" type="email" placeholder="E-Mail-Adresse" autocomplete="username">
+      <input id="password" type="password" placeholder="Passwort" autocomplete="current-password">
+      <button id="login-button">Anmelden</button>
+      <p class="message" id="login-message"></p>
+    </div>
+
+    <div id="team-area" class="hidden">
+      <p>Du bist als Radio-Team angemeldet.</p>
+      <h3>Eigene Musik hochladen</h3>
+      <input id="song-upload" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/flac">
+      <button id="upload-button">Song hochladen</button>
+      <p class="message" id="upload-message"></p>
+      <button id="logout-button">Abmelden</button>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-    © FallenAngels – KI Radio Bielefeld
+  © FallenAngels – KI Radio Bielefeld
 </footer>
 
 <script>
@@ -165,250 +247,255 @@ const BUCKET = "radio-songs";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const audio = document.getElementById("radio-audio");
-const status = document.getElementById("radio-status");
+const statusBox = document.getElementById("radio-status");
 const currentSong = document.getElementById("current-song");
 const songList = document.getElementById("song-list");
 
 let songs = [];
 let currentIndex = 0;
 
-async function loadSongs() {
-    songList.textContent = "Songs werden geladen...";
-
-    const { data, error } = await db.storage
-        .from(BUCKET)
-        .list("", {
-            limit: 100,
-            sortBy: { column: "created_at", order: "asc" }
-        });
-
-    if (error) {
-        songList.textContent = "Songs konnten nicht geladen werden.";
-        console.error(error);
-        return;
-    }
-
-    const files = (data || []).filter(file =>
-        file.name && !file.name.startsWith(".")
-    );
-
-    songs = [];
-
-    for (const file of files) {
-        const { data: signed, error: signedError } = await db.storage
-            .from(BUCKET)
-            .createSignedUrl(file.name, 3600);
-
-        if (!signedError && signed?.signedUrl) {
-            songs.push({
-                name: file.name.replace(/^\d+-/, ""),
-                path: file.name,
-                url: signed.signedUrl
-            });
-        }
-    }
-
-    renderSongs();
+function showMessage(id, message) {
+  document.getElementById(id).textContent = message;
 }
 
-function renderSongs() {
-    songList.innerHTML = "";
+function updateTeamView(user) {
+  const isTeam = !!user && user.id === TEAM_UID;
 
-    if (!songs.length) {
-        songList.textContent = "Noch keine Songs vorhanden.";
-        return;
-    }
-
-    songs.forEach((song, index) => {
-        const item = document.createElement("div");
-        item.className = "song";
-
-        const playButton = document.createElement("button");
-        playButton.textContent = "▶ Anhören";
-        playButton.addEventListener("click", () => {
-            currentIndex = index;
-            playNext();
-        });
-
-        const name = document.createElement("span");
-        name.textContent = " 🎵 " + song.name;
-
-        item.appendChild(playButton);
-        item.appendChild(name);
-        songList.appendChild(item);
-    });
+  document.getElementById("login-area").classList.toggle("hidden", isTeam);
+  document.getElementById("team-area").classList.toggle("hidden", !isTeam);
 }
 
-document.getElementById("start-radio").addEventListener("click", async () => {
-    if (!songs.length) {
-        currentSong.textContent = "Noch keine Songs vorhanden.";
-        return;
-    }
+async function checkLogin() {
+  const { data, error } = await db.auth.getSession();
 
-    currentIndex = 0;
-    await playNext();
-});
+  if (error) {
+    showMessage("login-message", "Anmeldung konnte nicht geprüft werden.");
+    return;
+  }
 
-document.getElementById("stop-radio").addEventListener("click", () => {
-    audio.pause();
-    audio.removeAttribute("src");
-    status.textContent = "🔴 OFF AIR";
-    currentSong.textContent = "Radio gestoppt.";
-});
-
-async function playNext() {
-    if (!songs.length) return;
-
-    const song = songs[currentIndex];
-
-    audio.src = song.url;
-    currentSong.textContent = "♪ " + song.name;
-
-    try {
-        await audio.play();
-        status.textContent = "🟢 ON AIR";
-    } catch (error) {
-        status.textContent = "🔴 Wiedergabe nicht gestartet";
-        console.error(error);
-    }
-}
-
-audio.addEventListener("ended", async () => {
-    currentIndex = (currentIndex + 1) % songs.length;
-
-    // Signierte Links erneuern, falls sie abgelaufen sind.
-    await loadSongs();
-
-    if (songs.length) {
-        currentIndex = currentIndex % songs.length;
-        await playNext();
-    }
-});
-
-async function updateTeamView() {
-    const { data: { user } } = await db.auth.getUser();
-    const isTeam = user && user.id === TEAM_UID;
-
-    document.getElementById("team-upload-section").style.display =
-        isTeam ? "block" : "none";
-
-    document.getElementById("team-login").style.display =
-        isTeam ? "none" : "block";
-
-    if (user && !isTeam) {
-        document.getElementById("login-status").textContent =
-            "Dieses Konto hat keine Radio-Team-Berechtigung.";
-        await db.auth.signOut();
-    } else if (isTeam) {
-        document.getElementById("login-status").textContent = "";
-    }
+  updateTeamView(data.session?.user || null);
 }
 
 document.getElementById("login-button").addEventListener("click", async () => {
-    const email = document.getElementById("team-email").value.trim();
-    const password = document.getElementById("team-password").value;
-    const message = document.getElementById("login-status");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-    if (!email || !password) {
-        message.textContent = "Bitte E-Mail und Passwort eingeben.";
-        return;
-    }
+  if (!email || !password) {
+    showMessage("login-message", "Bitte E-Mail und Passwort eingeben.");
+    return;
+  }
 
-    message.textContent = "Anmeldung läuft...";
+  const button = document.getElementById("login-button");
+  button.disabled = true;
+  showMessage("login-message", "Anmeldung läuft ...");
 
-    const { error } = await db.auth.signInWithPassword({
-        email,
-        password
-    });
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
 
-    if (error) {
-        message.textContent = "Anmeldung fehlgeschlagen: " + error.message;
-        return;
-    }
+  button.disabled = false;
 
-    document.getElementById("team-password").value = "";
-    await updateTeamView();
+  if (error) {
+    showMessage("login-message", "Anmeldung fehlgeschlagen: " + error.message);
+    return;
+  }
+
+  updateTeamView(data.user);
+  document.getElementById("password").value = "";
+  showMessage("login-message", "");
 });
 
 document.getElementById("logout-button").addEventListener("click", async () => {
-    await db.auth.signOut();
-    document.getElementById("upload-status").textContent = "";
-    await updateTeamView();
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage("upload-message", "Abmelden fehlgeschlagen.");
+    return;
+  }
+
+  updateTeamView(null);
+  showMessage("login-message", "Du bist abgemeldet.");
 });
 
+async function loadSongs() {
+  songList.textContent = "Playlist wird geladen ...";
+
+  const { data, error } = await db.storage
+    .from(BUCKET)
+    .list("", {
+      limit: 100,
+      sortBy: { column: "created_at", order: "asc" }
+    });
+
+  if (error) {
+    songList.textContent = "Playlist konnte nicht geladen werden.";
+    console.error(error);
+    return;
+  }
+
+  const files = (data || []).filter(file =>
+    file.name &&
+    !file.name.startsWith(".") &&
+    file.name !== ".emptyFolderPlaceholder"
+  );
+
+  songs = [];
+
+  for (const file of files) {
+    const { data: signed, error: signedError } = await db.storage
+      .from(BUCKET)
+      .createSignedUrl(file.name, 3600);
+
+    if (!signedError && signed?.signedUrl) {
+      songs.push({
+        name: file.name,
+        url: signed.signedUrl
+      });
+    }
+  }
+
+  renderSongs();
+}
+
+function renderSongs() {
+  songList.replaceChildren();
+
+  if (!songs.length) {
+    songList.textContent = "Noch keine Songs vorhanden.";
+    return;
+  }
+
+  songs.forEach((song, index) => {
+    const row = document.createElement("div");
+    row.className = "song";
+
+    const name = document.createElement("span");
+    name.className = "song-name";
+    name.textContent = song.name;
+
+    const button = document.createElement("button");
+    button.textContent = "▶ Anhören";
+    button.addEventListener("click", () => playSong(index));
+
+    row.append(name, button);
+    songList.appendChild(row);
+  });
+}
+
+async function playSong(index) {
+  if (!songs.length) return;
+
+  currentIndex = index;
+  const song = songs[currentIndex];
+
+  audio.src = song.url;
+  currentSong.textContent = "♪ " + song.name;
+
+  try {
+    await audio.play();
+    statusBox.textContent = "● ON AIR";
+    statusBox.classList.add("on");
+    showMessage("player-message", "");
+  } catch (error) {
+    statusBox.textContent = "● Wiedergabe nicht gestartet";
+    statusBox.classList.remove("on");
+    showMessage("player-message", "Bitte drücke direkt auf den Play-Button.");
+  }
+}
+
+document.getElementById("start-radio").addEventListener("click", () => {
+  if (!songs.length) {
+    showMessage("player-message", "Noch keine Songs in der Playlist.");
+    return;
+  }
+
+  playSong(currentIndex % songs.length);
+});
+
+document.getElementById("stop-radio").addEventListener("click", () => {
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+  statusBox.textContent = "● OFF AIR";
+  statusBox.classList.remove("on");
+  currentSong.textContent = "Radio gestoppt.";
+});
+
+audio.addEventListener("ended", () => {
+  if (!songs.length) return;
+  currentIndex = (currentIndex + 1) % songs.length;
+  playSong(currentIndex);
+});
+
+document.getElementById("refresh-button").addEventListener("click", loadSongs);
+
 document.getElementById("upload-button").addEventListener("click", async () => {
-    const fileInput = document.getElementById("song-upload");
-    const message = document.getElementById("upload-status");
-    const file = fileInput.files[0];
+  const { data: sessionData } = await db.auth.getSession();
+  const user = sessionData.session?.user;
 
-    if (!file) {
-        message.textContent = "Bitte zuerst eine Audiodatei auswählen.";
-        return;
-    }
+  if (!user || user.id !== TEAM_UID) {
+    showMessage("upload-message", "Keine Upload-Berechtigung.");
+    return;
+  }
 
-    const allowedTypes = [
-        "audio/mpeg",
-        "audio/mp3",
-        "audio/wav",
-        "audio/ogg"
-    ];
+  const fileInput = document.getElementById("song-upload");
+  const file = fileInput.files[0];
 
-    if (!allowedTypes.includes(file.type)) {
-        message.textContent = "Bitte MP3, WAV oder OGG auswählen.";
-        return;
-    }
+  if (!file) {
+    showMessage("upload-message", "Bitte zuerst eine Musikdatei auswählen.");
+    return;
+  }
 
-    const { data: { user } } = await db.auth.getUser();
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = Date.now() + "_" + safeName;
 
-    if (!user || user.id !== TEAM_UID) {
-        message.textContent = "Keine Upload-Berechtigung.";
-        return;
-    }
+  const button = document.getElementById("upload-button");
+  button.disabled = true;
+  showMessage("upload-message", "Upload läuft ...");
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = Date.now() + "-" + safeName;
+  const { error } = await db.storage
+    .from(BUCKET)
+    .upload(path, file, {
+      upsert: false,
+      contentType: file.type || "audio/mpeg"
+    });
 
-    message.textContent = "Upload läuft...";
+  button.disabled = false;
 
-    const { error } = await db.storage
-        .from(BUCKET)
-        .upload(path, file, {
-            contentType: file.type,
-            upsert: false
-        });
+  if (error) {
+    showMessage("upload-message", "Upload fehlgeschlagen: " + error.message);
+    return;
+  }
 
-    if (error) {
-        message.textContent = "Upload fehlgeschlagen: " + error.message;
-        return;
-    }
-
-    message.textContent = "Song erfolgreich hochgeladen! ❤️";
-    fileInput.value = "";
-    await loadSongs();
+  fileInput.value = "";
+  showMessage("upload-message", "Song erfolgreich hochgeladen!");
+  await loadSongs();
 });
 
 document.getElementById("announcement-button").addEventListener("click", () => {
-    if (!("speechSynthesis" in window)) {
-        alert("Sprachausgabe wird nicht unterstützt.");
-        return;
-    }
+  if (!("speechSynthesis" in window)) {
+    alert("Sprachausgabe wird von diesem Browser nicht unterstützt.");
+    return;
+  }
 
-    const message = new SpeechSynthesisUtterance(
-        "Herzlich willkommen beim KI Radio Bielefeld. Viel Spaß mit unserer Musik!"
-    );
+  speechSynthesis.cancel();
 
-    message.lang = "de-DE";
-    speechSynthesis.speak(message);
+  const message = new SpeechSynthesisUtterance(
+    "Herzlich willkommen beim FallenAngels KI Radio Bielefeld. Viel Spaß mit unserer Musik!"
+  );
+
+  message.lang = "de-DE";
+  speechSynthesis.speak(message);
 });
 
-db.auth.onAuthStateChange(() => {
-    updateTeamView();
+db.auth.onAuthStateChange((_event, session) => {
+  updateTeamView(session?.user || null);
 });
 
-updateTeamView();
+checkLogin();
 loadSongs();
 </script>
 
 </body>
 </html>
-```
