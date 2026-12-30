@@ -1,17 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KI Radio – FallenAngels</title>
+<title>FallenAngels – KI Radio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -29,66 +28,73 @@ body {
 
 header {
     position: relative;
-    padding: 75px 20px 65px;
+    min-height: 250px;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     background:
-        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.88)),
-        url('homepage.png') center 40% / cover no-repeat;
-    border-bottom: 1px solid #5b1010;
+        linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.82)),
+        url('banner.png') center center / cover no-repeat;
+    border-bottom: 1px solid #650000;
     box-shadow: 0 5px 25px rgba(0,0,0,.8);
 }
 
 header h1 {
-    margin: 0 0 12px;
-    font-family: 'Cinzel', serif;
-    font-size: clamp(27px, 5vw, 43px);
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-shadow: 0 2px 12px #000;
+    margin: 0;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(38px, 7vw, 65px);
+    color: #f0e8e8;
+    font-weight: 700;
+    text-shadow: 0 3px 12px #000;
 }
 
 header p {
-    margin: 7px 0;
-    color: #d0c4c4;
-    font-size: 21px;
-    letter-spacing: 1px;
+    margin: 12px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #d3baba;
+    text-shadow: 0 2px 8px #000;
 }
 
 .header-line {
     width: 140px;
     height: 2px;
-    margin: 22px auto 0;
+    margin-top: 22px;
     background: #8b0000;
-    box-shadow: 0 0 10px rgba(139,0,0,.6);
+    box-shadow: 0 0 12px #8b0000;
 }
 
 main {
     width: min(92%, 760px);
-    margin: 30px auto;
+    margin: 35px auto;
 }
 
 .radio-box {
-    padding: 28px;
-    background: linear-gradient(145deg, #232323, #141414);
-    border: 1px solid #353535;
+    margin-bottom: 25px;
+    padding: 27px;
+    background: linear-gradient(145deg, #232323, #111);
+    border: 1px solid #383030;
     border-radius: 12px;
-    box-shadow: 0 0 25px rgba(0,0,0,.7);
+    box-shadow: 0 0 22px rgba(0,0,0,.65);
 }
 
 h2, h3 {
-    font-family: 'Cinzel', serif;
-    font-weight: 500;
-    letter-spacing: 1px;
-    color: #ececec;
+    font-family: 'UnifrakturCook', cursive;
+    font-weight: 700;
+    color: #e8dddd;
 }
 
 h2 {
-    font-size: 25px;
-    margin-top: 15px;
+    font-size: 34px;
+    margin: 12px 0;
 }
 
 h3 {
-    font-size: 19px;
-    margin-top: 12px;
+    font-size: 29px;
+    margin: 10px 0 20px;
 }
 
 p {
@@ -99,17 +105,17 @@ p {
     display: inline-block;
     padding: 7px 18px;
     margin: 5px 0 18px;
-    border: 1px solid #5a1717;
+    border: 1px solid #650000;
     border-radius: 20px;
     color: #d8baba;
     font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
 #current-song {
     color: #d6caca;
-    font-size: 21px;
+    font-size: 22px;
     overflow-wrap: anywhere;
 }
 
@@ -121,8 +127,8 @@ button {
     border: 1px solid #8b0000;
     border-radius: 6px;
     font-family: 'Cinzel', serif;
-    font-size: 14px;
-    letter-spacing: .5px;
+    font-size: 13px;
+    letter-spacing: 1px;
     cursor: pointer;
     transition: .25s ease;
 }
@@ -138,19 +144,12 @@ button:disabled {
     cursor: not-allowed;
 }
 
-hr {
-    height: 1px;
-    margin: 30px 0;
-    border: 0;
-    background: linear-gradient(to right, transparent, #6b1717, transparent);
-}
-
 #team-login,
 #team-upload-section {
     margin: 18px 0;
     padding: 20px;
-    background: #111;
-    border: 1px solid #353535;
+    background: #101010;
+    border: 1px solid #383030;
     border-radius: 10px;
 }
 
@@ -167,7 +166,7 @@ input {
     border: 1px solid #494040;
     border-radius: 5px;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 17px;
+    font-size: 18px;
 }
 
 input:focus {
@@ -206,7 +205,7 @@ input[type="file"] {
 .song span {
     overflow-wrap: anywhere;
     color: #ded4d4;
-    font-size: 18px;
+    font-size: 19px;
 }
 
 .song button {
@@ -222,6 +221,13 @@ audio {
     accent-color: #8b0000;
 }
 
+hr {
+    height: 1px;
+    margin: 30px 0;
+    border: 0;
+    background: linear-gradient(to right, transparent, #6b1717, transparent);
+}
+
 footer {
     padding: 25px 15px 35px;
     color: #888;
@@ -231,7 +237,8 @@ footer {
 
 @media (max-width: 520px) {
     header {
-        padding: 55px 15px;
+        min-height: 200px;
+        padding: 35px 15px;
     }
 
     .radio-box {
@@ -253,29 +260,22 @@ footer {
 <body>
 
 <header>
-    <h1>KI RADIO BIELEFELD</h1>
-    <p>Dein Radio. Deine Musik.</p>
-    <p>FallenAngels präsentiert</p>
+    <h1>FallenAngels</h1>
+    <p>KI RADIO BIELEFELD</p>
     <div class="header-line"></div>
 </header>
 
 <main>
 
-    <!-- TEAM LOGIN -->
     <section class="radio-box">
-        <h3>✧ Radio-Team Zugang ✧</h3>
+        <h3>Radio-Team Zugang</h3>
 
         <div id="team-login">
             <p>Nur das Radio-Team kann Songs hochladen.</p>
 
-            <input type="email" id="team-email"
-                placeholder="E-Mail-Adresse">
-
+            <input type="email" id="team-email" placeholder="E-Mail-Adresse">
             <br>
-
-            <input type="password" id="team-password"
-                placeholder="Passwort">
-
+            <input type="password" id="team-password" placeholder="Passwort">
             <br>
 
             <button id="login-button">Anmelden</button>
@@ -284,7 +284,7 @@ footer {
 
         <div id="team-upload-section">
             <h3>Song hochladen</h3>
-            <p>Hier kannst du neue Musik für unser Radio einreichen.</p>
+            <p>Neue Musik für unser Radio.</p>
 
             <input type="file" id="song-upload"
                 accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg">
@@ -298,11 +298,10 @@ footer {
         </div>
     </section>
 
-    <!-- RADIO PLAYER -->
     <section class="radio-box">
         <div class="status" id="radio-status">🔴 OFF AIR</div>
 
-        <h2>Willkommen beim KI Radio</h2>
+        <h2>Willkommen beim Radio</h2>
         <p id="current-song">Bereit...</p>
 
         <button id="start-radio">Radio starten</button>
@@ -311,18 +310,15 @@ footer {
         <audio id="radio-audio" controls></audio>
     </section>
 
-    <!-- SONG LIST -->
     <section class="radio-box">
-        <h3>✧ Eingereichte Songs ✧</h3>
-
+        <h3>Unsere Playlist</h3>
         <div class="song-list" id="song-list">
             Songs werden geladen...
         </div>
     </section>
 
-    <!-- ANNOUNCEMENT -->
     <section class="radio-box">
-        <h3>✧ KI-Durchsage ✧</h3>
+        <h3>KI-Durchsage</h3>
         <p>Eine kleine Begrüßung für unsere Hörer.</p>
         <button id="announcement-button">Durchsage testen</button>
     </section>
@@ -429,23 +425,6 @@ function renderSongs() {
     });
 }
 
-document.getElementById("start-radio").addEventListener("click", async () => {
-    if (!songs.length) {
-        currentSong.textContent = "Noch keine Songs vorhanden.";
-        return;
-    }
-
-    currentIndex = 0;
-    await playNext();
-});
-
-document.getElementById("stop-radio").addEventListener("click", () => {
-    audio.pause();
-    audio.removeAttribute("src");
-    status.textContent = "🔴 OFF AIR";
-    currentSong.textContent = "Radio gestoppt.";
-});
-
 async function playNext() {
     if (!songs.length) return;
 
@@ -462,6 +441,23 @@ async function playNext() {
         console.error(error);
     }
 }
+
+document.getElementById("start-radio").addEventListener("click", async () => {
+    if (!songs.length) {
+        currentSong.textContent = "Noch keine Songs vorhanden.";
+        return;
+    }
+
+    currentIndex = 0;
+    await playNext();
+});
+
+document.getElementById("stop-radio").addEventListener("click", () => {
+    audio.pause();
+    audio.removeAttribute("src");
+    status.textContent = "🔴 OFF AIR";
+    currentSong.textContent = "Radio gestoppt.";
+});
 
 audio.addEventListener("ended", async () => {
     currentIndex = (currentIndex + 1) % songs.length;
@@ -602,3 +598,4 @@ loadSongs();
 
 </body>
 </html>
+
