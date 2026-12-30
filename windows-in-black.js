@@ -3,7 +3,7 @@
 // =========================================================
 
 const SUPABASE_URL =
-    "https://jouzmuomffqtgeyggkv.supabase.co";
+    "https://jouzrmuomffqtgeyggkv.supabase.co";
 
 const SUPABASE_KEY =
     "sb_publishable_d-UCXEnc0uTD4qz49hPjzg_ij6XWFyA";
