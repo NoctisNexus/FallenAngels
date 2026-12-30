@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI Radio Bielefeld – FallenAngels</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090914;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #180d30, #35134c);
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+header p {
+    color: #d7c6ec;
+}
+
+.radio-box {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #171526;
+    border: 1px solid #554078;
+    border-radius: 18px;
+}
+
+.status {
+    color: #ff5555;
+    font-weight: bold;
+    margin: 15px;
+}
+
+button {
+    background: #7c3aed;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #9333ea;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.song-list {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.song {
+    padding: 12px;
+    margin: 8px 0;
+    background: #252238;
+    border-radius: 8px;
+}
+
+footer {
+    padding: 30px;
+    color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📻 KI RADIO BIELEFELD</h1>
+    <p>Dein Radio. Deine Musik.</p>
+    <p>FallenAngels präsentiert</p>
+</header>
+
+<main class="radio-box">
+
+    <div class="status" id="radio-status">
+        🔴 OFF AIR
+    </div>
+
+    <h2>🎵 Willkommen beim KI Radio</h2>
+
+    <p id="current-song">Bereit...</p>
+
+    <button id="start-radio">
+        📻 Radio starten (Auto-Mix)
+    </button>
+
+    <button id="stop-radio">
+        ⏹ Radio stoppen
+    </button>
+
+    <hr>
+
+    <h3>📤 Eigene KI-Musik einreichen</h3>
+
+    <p>Lade deinen Song hoch, damit er im Radio laufen kann.</p>
+
+    <input
+        type="file"
+        id="song-upload"
+        accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg"
+    >
+
+    <button id="upload-button">
+        🚀 Song hochladen
+    </button>
+
+    <p id="upload-status"></p>
+
+    <hr>
+
+    <h3>📢 KI-Durchsage</h3>
+
+    <button id="announcement-button">
+        Durchsage testen
+    </button>
+
+    <hr>
+
+    <h3>🎵 Eingereichte Songs</h3>
+
+    <div class="song-list" id="song-list">
+        Noch keine Songs geladen.
+    </div>
+
+    <audio id="radio-audio" controls></audio>
+
+</main>
+
+<footer>
+    © FallenAngels – KI Radio Bielefeld
+</footer>
+
+<script>
+const audio = document.getElementById("radio-audio");
+const status = document.getElementById("radio-status");
+const currentSong = document.getElementById("current-song");
+
+let songs = [];
+let currentIndex = 0;
+
+document.getElementById("start-radio").addEventListener("click", async () => {
+    if (!songs.length) {
+        currentSong.textContent = "Noch keine Songs vorhanden.";
+        return;
+    }
+
+    currentIndex = 0;
+    await playNext();
+});
+
+document.getElementById("stop-radio").addEventListener("click", () => {
+    audio.pause();
+    audio.removeAttribute("src");
+    status.textContent = "🔴 OFF AIR";
+    currentSong.textContent = "Radio gestoppt.";
+});
+
+async function playNext() {
+    if (!songs.length) return;
+
+    const song = songs[currentIndex];
+
+    audio.src = song.url;
+    currentSong.textContent = "♪ " + song.name;
+
+    try {
+        await audio.play();
+        status.textContent = "🟢 ON AIR";
+    } catch (error) {
+        status.textContent = "🔴 Wiedergabe nicht gestartet";
+        console.error(error);
+    }
+}
+
+audio.addEventListener("ended", () => {
+    currentIndex = (currentIndex + 1) % songs.length;
+    playNext();
+});
+
+document.getElementById("announcement-button").addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) {
+        alert("Sprachausgabe wird nicht unterstützt.");
+        return;
+    }
+
+    const message = new SpeechSynthesisUtterance(
+        "Herzlich willkommen beim KI Radio Bielefeld. Viel Spaß mit unserer Musik!"
+    );
+
+    message.lang = "de-DE";
+    speechSynthesis.speak(message);
+});
+</script>
+
+</body>
+</html>
