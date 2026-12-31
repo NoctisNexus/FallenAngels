@@ -10,11 +10,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 
 <style>
 * {
     box-sizing: border-box;
+    font-family: 'UnifrakturCook', cursive;
 }
 
 body {
@@ -22,7 +23,7 @@ body {
     padding: 25px 12px;
     background: #080808;
     color: #ececec;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'UnifrakturCook', cursive;
     font-size: 19px;
     text-align: center;
 }
@@ -48,23 +49,23 @@ main {
     border-bottom: 1px solid rgba(139,0,0,.65);
 }
 
-.radio-header h1 {
-    margin: 0;
-    color: #eadede;
-    font-family: 'UnifrakturCook', cursive;
-    font-size: clamp(42px, 8vw, 66px);
-    font-weight: 700;
-    line-height: 1.15;
-    text-shadow: 0 3px 12px #000, 0 0 18px rgba(139,0,0,.35);
+/* Banner mit Flügeln */
+.radio-banner {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 230px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 15px;
 }
 
 .radio-header .subtitle {
     margin: 10px 0 0;
     color: #d6baba;
-    font-family: 'Cinzel', serif;
-    font-size: clamp(13px, 3vw, 18px);
-    font-weight: 600;
-    letter-spacing: 4px;
+    font-size: clamp(20px, 4vw, 29px);
+    font-weight: 700;
+    letter-spacing: 3px;
     text-shadow: 0 2px 8px #000;
 }
 
@@ -76,9 +77,8 @@ main {
     color: #eadede;
     border: 1px solid #8b0000;
     border-radius: 6px;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 1.5px;
+    font-size: 17px;
+    letter-spacing: 1px;
     text-decoration: none;
     transition: .25s ease;
 }
@@ -103,7 +103,6 @@ main {
 }
 
 h2, h3 {
-    font-family: 'UnifrakturCook', cursive;
     font-weight: 700;
     color: #eadede;
     text-shadow: 0 2px 8px #000;
@@ -130,9 +129,8 @@ p {
     border: 1px solid #650000;
     border-radius: 20px;
     color: #d8baba;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 2px;
+    font-size: 17px;
+    letter-spacing: 1px;
 }
 
 #current-song {
@@ -148,8 +146,7 @@ button {
     color: #ececec;
     border: 1px solid #8b0000;
     border-radius: 6px;
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
+    font-size: 18px;
     letter-spacing: 1px;
     cursor: pointer;
     transition: .25s ease;
@@ -187,7 +184,6 @@ input {
     color: #ececec;
     border: 1px solid #494040;
     border-radius: 5px;
-    font-family: 'Cormorant Garamond', serif;
     font-size: 18px;
 }
 
@@ -234,7 +230,7 @@ input[type="file"] {
     flex-shrink: 0;
     margin: 0;
     padding: 9px 13px;
-    font-size: 12px;
+    font-size: 17px;
 }
 
 audio {
@@ -246,7 +242,7 @@ audio {
 footer {
     padding: 25px 15px 15px;
     color: #888;
-    font-size: 16px;
+    font-size: 19px;
     letter-spacing: 1px;
 }
 
@@ -262,6 +258,11 @@ footer {
 
     .radio-header {
         padding: 15px 5px 22px;
+    }
+
+    .radio-banner {
+        max-height: 160px;
+        max-width: 100%;
     }
 
     .radio-header .subtitle {
@@ -297,13 +298,20 @@ footer {
 <main>
 
     <header class="radio-header">
-        <h1>FallenAngels</h1>
+
+        <img
+            src="banner.png"
+            alt="FallenAngels Banner mit Flügeln"
+            class="radio-banner"
+        >
+
         <p class="subtitle">KI RADIO BIELEFELD</p>
 
         <a href="https://noctisnexus.github.io/FallenAngels/"
            class="homepage-link">
             ← Zur FallenAngels Homepage
         </a>
+
     </header>
 
     <section class="radio-box">
@@ -337,7 +345,6 @@ footer {
         </div>
     </section>
 
-    <!-- KI-Begrüßung direkt unter dem Team-Zugang -->
     <section class="radio-box">
         <h3>Eine Botschaft von FallenAngels</h3>
 
