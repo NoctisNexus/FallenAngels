@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 
@@ -14,6 +15,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .radio-home-link {
+            display: block;
+            width: fit-content;
+            margin: 28px auto;
+            padding: 13px 25px;
+            color: #e8cccc;
+            background: #241719;
+            border: 1px solid #89545b;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: 0.3s ease;
+        }
+
+        .radio-home-link:hover {
+            color: #ffffff;
+            background: #632832;
+            border-color: #c28a91;
+            box-shadow: 0 0 16px rgba(180, 90, 105, 0.35);
+        }
+
+        .radio-home-link span {
+            margin-right: 8px;
+        }
+    </style>
 
 </head>
 
@@ -49,6 +79,16 @@
 
     </div>
 
+    <!-- ========================= -->
+    <!-- KI Radio -->
+    <!-- ========================= -->
+
+    <a href="https://noctisnexus.github.io/FallenAngels/radio.html"
+       class="radio-home-link">
+
+        <span>♫</span> ZUM KI RADIO BIELEFELD
+
+    </a>
 
 
     <!-- ========================= -->
@@ -96,20 +136,22 @@
     </footer>
 
 </main>
+
 <script
     src="https://page-views-api.ratneshc.com/script"
     data-site="noctisnexus.github.io"
     data-path="/FallenAngels/"
     defer>
 </script>
-    <script>
+
+<script>
 
 document.addEventListener("DOMContentLoaded", function(){
 
     setTimeout(function(){
 
         fetch("https://page-views-api.ratneshc.com/api/v1/views?site=noctisnexus.github.io&path=/FallenAngels/")
-        
+
         .then(response => response.json())
 
         .then(data => {
@@ -136,6 +178,6 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 </script>
-</body>
 
+</body>
 </html>
