@@ -28,27 +28,30 @@
       margin: 0 auto;
     }
 
-    /* Banner */
+    /* Banner ohne zusätzlichen Rahmen */
     .banner-container {
       width: 100%;
-      max-width: 880px;
+      max-width: 680px;
       margin: 0 auto 28px;
-      padding: 8px;
-      background: linear-gradient(135deg, #241416, #080808, #241416);
-      border: 1px solid #633b3b;
-      border-radius: 14px;
-      box-shadow: 0 0 25px rgba(120, 25, 25, 0.2);
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .radio-banner {
       display: block;
       width: 100%;
-      max-height: 300px;
+      max-width: 680px;
       height: auto;
+      max-height: 340px;
       object-fit: contain;
       object-position: center;
-      border-radius: 8px;
       margin: 0 auto;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     h1, h2, h3 {
@@ -188,14 +191,13 @@
       }
 
       .banner-container {
-        padding: 5px;
+        max-width: 95%;
         margin-bottom: 22px;
-        border-radius: 10px;
       }
 
       .radio-banner {
-        max-height: 220px;
-        border-radius: 6px;
+        max-width: 100%;
+        max-height: 280px;
       }
 
       .subtitle {
