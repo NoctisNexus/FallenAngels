@@ -101,15 +101,13 @@
              alt="FallenAngels Logo"
              class="fa-logo">
 
-
         <div class="grave-container">
 
             <img src="Grabstein.png"
                  alt="Besucher der verlorenen Seelen"
                  class="grave">
 
-
-            <div class="visitor-number">
+            <div class="visitor-number" id="visitorNumber">
 
                 000000
 
@@ -120,7 +118,6 @@
     </section>
 
 
-
     <!-- ========================= -->
     <!-- Footer -->
     <!-- ========================= -->
@@ -128,54 +125,61 @@
     <footer>
 
         <p>
-
             © 2026 FallenAngels
-
         </p>
 
     </footer>
 
 </main>
 
-<script
-    src="https://page-views-api.ratneshc.com/script"
-    data-site="noctisnexus.github.io"
-    data-path="/FallenAngels/"
-    defer>
-</script>
+
+<!-- ========================= -->
+<!-- Supabase Besucherzähler -->
+<!-- ========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-document.addEventListener("DOMContentLoaded", function(){
+const SUPABASE_URL = "https://jouzrmuomffqtgeyggkv.supabase.co";
 
-    setTimeout(function(){
+const SUPABASE_KEY = "sb_publishable_d-UCXEnc0uTD4qz49hPjzg_ij6XWFyA";
 
-        fetch("https://page-views-api.ratneshc.com/api/v1/views?site=noctisnexus.github.io&path=/FallenAngels/")
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-        .then(response => response.json())
+async function loadVisitorCounter() {
 
-        .then(data => {
+    const counter = document.getElementById("visitorNumber");
 
-            const counter = document.querySelector(".visitor-number");
+    try {
 
-            if(counter && typeof data.views === "number"){
-
-                counter.textContent =
-                    String(data.views).padStart(6, "0");
-
+        const { data, error } = await supabaseClient.rpc(
+            "increment_site_visit",
+            {
+                p_site_path: "/FallenAngels/"
             }
+        );
 
-        })
+        if (error) {
+            throw error;
+        }
 
-        .catch(error => {
+        counter.textContent = String(data).padStart(6, "0");
 
-            console.log("Besucherzähler konnte nicht geladen werden.");
+    } catch (error) {
 
-        });
+        console.error("Besucherzähler konnte nicht geladen werden:", error);
 
-    }, 500);
+        counter.textContent = "000000";
 
-});
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded", loadVisitorCounter);
 
 </script>
 
