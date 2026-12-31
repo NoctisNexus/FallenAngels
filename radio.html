@@ -34,10 +34,6 @@
       max-width: 850px;
       margin: 0 auto 25px;
       padding: 0;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
     }
 
     .radio-banner {
@@ -46,11 +42,7 @@
       max-width: 850px;
       height: auto;
       object-fit: contain;
-      object-position: center;
       margin: 0 auto;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
     }
 
     h1, h2, h3 {
@@ -89,6 +81,31 @@
       padding: 22px;
       margin: 20px auto;
       box-shadow: 0 0 18px rgba(120, 25, 25, 0.12);
+    }
+
+    /* Radio-Besucherzähler */
+    .visitor-counter {
+      display: inline-block;
+      margin: 5px auto 20px;
+      padding: 12px 22px;
+      background: #151111;
+      border: 1px solid #633b3b;
+      border-radius: 10px;
+      box-shadow: 0 0 14px rgba(120, 25, 25, 0.15);
+    }
+
+    .visitor-label {
+      color: #c99a9a;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    .visitor-number {
+      color: #e0baba;
+      font-size: 25px;
+      letter-spacing: 5px;
+      font-weight: bold;
     }
 
     input {
@@ -294,6 +311,12 @@
       >
     </div>
 
+    <!-- Besucherzähler -->
+    <div class="visitor-counter">
+      <div class="visitor-label">RADIO-BESUCHER</div>
+      <div class="visitor-number" id="radioVisitorCount">000000</div>
+    </div>
+
     <div class="subtitle">KI RADIO BIELEFELD</div>
 
     <a
@@ -356,9 +379,8 @@
       <p id="uploadStatus" class="status"></p>
     </div>
 
-    <!-- FallenAngels Begrüßung und Kontakt -->
+    <!-- Begrüßung und Kontakt -->
     <div class="panel">
-
       <p class="welcome-text">
         <strong>Willkommen bei FallenAngels Radio!</strong> 🖤
       </p>
@@ -452,6 +474,25 @@
     let currentSongIndex = -1;
 
     const audioPlayer = document.getElementById('audioPlayer');
+
+    // Radio-Besucherzähler
+    async function countRadioVisitor() {
+      const counter = document.getElementById('radioVisitorCount');
+
+      try {
+        const { data, error } = await db.rpc('increment_radio_visit');
+
+        if (error) {
+          throw error;
+        }
+
+        counter.textContent = String(data).padStart(6, '0');
+
+      } catch (error) {
+        console.error('Radio-Besucherzähler:', error);
+        counter.textContent = '------';
+      }
+    }
 
     function formatSongName(filename) {
       return filename
@@ -826,6 +867,7 @@
     });
 
     async function initializeRadio() {
+      await countRadioVisitor();
       await updateTeamView();
       await loadPlaylist();
     }
