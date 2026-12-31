@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>FallenAngels – KI Radio Bielefeld</title>
+  <title>FallenAngels – Radio Bielefeld</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -186,7 +186,40 @@
     .welcome-text {
       color: #ddd;
       font-size: 13px;
-      line-height: 1.9;
+      line-height: 1.8;
+      margin: 10px 0;
+    }
+
+    .welcome-heading {
+      color: #d7b2b2;
+      font-size: 19px;
+      letter-spacing: 2px;
+      margin: 5px 0 18px;
+    }
+
+    .welcome-highlight {
+      color: #d8aaaa;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    .contact-heading {
+      color: #c99a9a;
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin: 22px 0 10px;
+    }
+
+    .contact-link {
+      color: #d8aaaa;
+      text-decoration: none;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover {
+      color: white;
+      text-decoration: underline;
     }
 
     .small-text {
@@ -317,18 +350,52 @@
       <p id="uploadStatus" class="status"></p>
     </div>
 
-    <!-- KI Begrüßung -->
+    <!-- FallenAngels Begrüßung und Kontakt -->
     <div class="panel">
-      <h2>Eine Botschaft von FallenAngels</h2>
+      <h2 class="welcome-heading">Welcome to FallenAngels</h2>
 
       <p class="welcome-text">
-        Schön, dass du bei uns bist.
-        Unsere KI heißt dich herzlich willkommen.
+        <strong>Willkommen bei FallenAngels Radio!</strong> 🖤
       </p>
 
-      <button onclick="playWelcome()">
-        ❤️ KI-Begrüßung starten
-      </button>
+      <p class="welcome-text">
+        Hier treffen Gothic, Dark Wave, EBM und Metal aufeinander.
+        Dunkle Klänge, harte Beats und Musik, die unter die Haut geht.
+      </p>
+
+      <p class="welcome-text">
+        Lasst den Alltag hinter euch und taucht ein in die Welt
+        der dunklen Musik.
+      </p>
+
+      <p class="welcome-highlight">
+        Musik für dunkle Seelen.
+      </p>
+
+      <p class="welcome-text">
+        Schön, dass ihr dabei seid! 🖤
+      </p>
+
+      <div class="contact-heading">
+        Ein Ruf aus der Dunkelheit …
+      </div>
+
+      <p class="welcome-text">
+        Du möchtest uns schreiben, Gedanken teilen oder Kontakt
+        zu uns aufnehmen? Dann hinterlasse eine Nachricht
+        in unserer dunklen Welt.
+      </p>
+
+      <p class="welcome-text">
+        ✉ <a
+          class="contact-link"
+          href="mailto:fallenangels7376@web.de"
+        >fallenangels7376@web.de</a>
+      </p>
+
+      <p class="welcome-text">
+        <em>Wir freuen uns darauf, von euch zu hören.</em> 🖤
+      </p>
     </div>
 
     <!-- Radio Player -->
@@ -388,29 +455,6 @@
         .replace(/\.[^/.]+$/, '')
         .replace(/_/g, ' ')
         .trim();
-    }
-
-    function speak(text) {
-      if (!('speechSynthesis' in window)) {
-        alert('Dein Browser unterstützt leider keine Sprachausgabe.');
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-
-      const message = new SpeechSynthesisUtterance(text);
-      message.lang = 'de-DE';
-      message.rate = 0.9;
-      message.pitch = 0.95;
-
-      window.speechSynthesis.speak(message);
-    }
-
-    function playWelcome() {
-      speak(
-        'Herzlich willkommen bei FallenAngels und beim KI Radio Bielefeld. ' +
-        'Schön, dass du bei uns bist. Mach es dir gemütlich und genieße unsere Musik!'
-      );
     }
 
     async function login() {
@@ -700,8 +744,6 @@
         return;
       }
 
-      const status = document.getElementById('nowPlaying');
-
       const currentSong = songs[currentSongIndex];
       const isCurrentSong = currentSong && currentSong.name === filename;
 
@@ -720,7 +762,9 @@
         audioPlayer.load();
 
         currentSongIndex = -1;
-        status.textContent = 'Das abgespielte Lied wurde gelöscht.';
+
+        document.getElementById('nowPlaying').textContent =
+          'Das abgespielte Lied wurde gelöscht.';
       }
 
       await loadPlaylist();
