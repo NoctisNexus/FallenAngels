@@ -68,7 +68,6 @@ main {
     text-shadow: 0 2px 8px #000;
 }
 
-/* Homepage-Link */
 .homepage-link {
     display: inline-block;
     margin-top: 20px;
@@ -338,6 +337,20 @@ footer {
         </div>
     </section>
 
+    <!-- KI-Begrüßung direkt unter dem Team-Zugang -->
+    <section class="radio-box">
+        <h3>Eine Botschaft von FallenAngels</h3>
+
+        <p>
+            Schön, dass du bei uns bist.
+            Unsere KI heißt dich herzlich willkommen.
+        </p>
+
+        <button id="announcement-button">
+            ❤️ KI-Begrüßung starten
+        </button>
+    </section>
+
     <section class="radio-box">
         <div class="status" id="radio-status">🔴 OFF AIR</div>
 
@@ -355,12 +368,6 @@ footer {
         <div class="song-list" id="song-list">
             Songs werden geladen...
         </div>
-    </section>
-
-    <section class="radio-box">
-        <h3>KI-Durchsage</h3>
-        <p>Eine kleine Begrüßung für unsere Hörer.</p>
-        <button id="announcement-button">Durchsage testen</button>
     </section>
 
 </main>
@@ -616,17 +623,23 @@ document.getElementById("upload-button").addEventListener("click", async () => {
     await loadSongs();
 });
 
+/* KI-Begrüßung – nur nach einem bewussten Klick */
 document.getElementById("announcement-button").addEventListener("click", () => {
     if (!("speechSynthesis" in window)) {
-        alert("Sprachausgabe wird nicht unterstützt.");
+        alert("Sprachausgabe wird von diesem Browser nicht unterstützt.");
         return;
     }
 
+    speechSynthesis.cancel();
+
     const message = new SpeechSynthesisUtterance(
-        "Herzlich willkommen beim KI Radio Bielefeld. Viel Spaß mit unserer Musik!"
+        "Herzlich willkommen bei FallenAngels und beim KI Radio Bielefeld. Schön, dass du bei uns bist. Mach es dir gemütlich und genieße unsere Musik!"
     );
 
     message.lang = "de-DE";
+    message.rate = 0.9;
+    message.pitch = 0.95;
+
     speechSynthesis.speak(message);
 });
 
