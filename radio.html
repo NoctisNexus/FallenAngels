@@ -33,10 +33,8 @@
     .banner-container {
       width: 100%;
       max-width: 850px;
-      aspect-ratio: 850 / 390;
-      margin: 0 auto 28px;
+      margin: 0 auto 25px;
       padding: 0;
-      overflow: hidden;
       background: transparent;
       border: none;
       border-radius: 0;
@@ -46,9 +44,10 @@
     .radio-banner {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
+      max-width: 850px;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
       margin: 0 auto;
       border: none;
       border-radius: 0;
@@ -193,11 +192,12 @@
 
       .banner-container {
         max-width: 100%;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
       }
 
       .radio-banner {
-        object-position: center 42%;
+        width: 100%;
+        height: auto;
       }
 
       .subtitle {
@@ -227,32 +227,42 @@
 <body>
   <div class="container">
 
+    <!-- Neuer FallenAngels Banner -->
     <div class="banner-container">
-      <img src="banner.png"
-           alt="FallenAngels Banner mit Flügeln"
-           class="radio-banner">
+      <img
+        src="banner2.png"
+        alt="FallenAngels Banner"
+        class="radio-banner"
+      >
     </div>
 
     <div class="subtitle">KI RADIO BIELEFELD</div>
 
-    <a href="https://noctisnexus.github.io/FallenAngels/"
-       class="homepage-link">
+    <a
+      href="https://noctisnexus.github.io/FallenAngels/"
+      class="homepage-link"
+    >
       ← Zur FallenAngels Homepage
     </a>
 
+    <!-- Team Login -->
     <div class="panel">
       <h2>Team Login</h2>
 
       <div id="loginArea">
-        <input type="email"
-               id="email"
-               placeholder="Team E-Mail-Adresse"
-               autocomplete="username">
+        <input
+          type="email"
+          id="email"
+          placeholder="Team E-Mail-Adresse"
+          autocomplete="username"
+        >
 
-        <input type="password"
-               id="password"
-               placeholder="Passwort"
-               autocomplete="current-password">
+        <input
+          type="password"
+          id="password"
+          placeholder="Passwort"
+          autocomplete="current-password"
+        >
 
         <button id="loginButton" onclick="login()">
           Anmelden
@@ -267,6 +277,7 @@
       <p id="authMessage" class="status"></p>
     </div>
 
+    <!-- Musik Upload -->
     <div id="uploadArea" class="panel hidden">
       <h2>Musik hochladen</h2>
 
@@ -274,9 +285,11 @@
         Hier kann das FallenAngels-Team neue Musik für das Radio hochladen.
       </p>
 
-      <input type="file"
-             id="songFile"
-             accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg">
+      <input
+        type="file"
+        id="songFile"
+        accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg"
+      >
 
       <button id="uploadButton" onclick="uploadSong()">
         Musik hochladen
@@ -285,6 +298,7 @@
       <p id="uploadStatus" class="status"></p>
     </div>
 
+    <!-- KI Begrüßung -->
     <div class="panel">
       <h2>Eine Botschaft von FallenAngels</h2>
 
@@ -298,6 +312,7 @@
       </button>
     </div>
 
+    <!-- Radio Player -->
     <div class="panel">
       <h2>FallenAngels Radio</h2>
 
@@ -316,6 +331,7 @@
       </button>
     </div>
 
+    <!-- Playlist -->
     <div class="panel">
       <h2>Unsere Playlist</h2>
 
@@ -385,7 +401,8 @@
       const button = document.getElementById('loginButton');
 
       if (!email || !password) {
-        message.textContent = 'Bitte E-Mail-Adresse und Passwort eingeben.';
+        message.textContent =
+          'Bitte E-Mail-Adresse und Passwort eingeben.';
         return;
       }
 
@@ -400,7 +417,8 @@
       button.disabled = false;
 
       if (error) {
-        message.textContent = 'Anmeldung fehlgeschlagen: ' + error.message;
+        message.textContent =
+          'Anmeldung fehlgeschlagen: ' + error.message;
         return;
       }
 
@@ -419,7 +437,8 @@
         return;
       }
 
-      updateTeamView(null);
+      await updateTeamView(null);
+
       document.getElementById('authMessage').textContent =
         'Du wurdest abgemeldet.';
     }
@@ -473,14 +492,16 @@
       const { data: userData } = await db.auth.getUser();
 
       if (!userData.user || userData.user.id !== TEAM_UID) {
-        status.textContent = 'Nur das FallenAngels-Team darf Musik hochladen.';
+        status.textContent =
+          'Nur das FallenAngels-Team darf Musik hochladen.';
         return;
       }
 
       const file = fileInput.files[0];
 
       if (!file) {
-        status.textContent = 'Bitte zuerst eine Musikdatei auswählen.';
+        status.textContent =
+          'Bitte zuerst eine Musikdatei auswählen.';
         return;
       }
 
@@ -498,7 +519,8 @@
         !allowedTypes.includes(file.type) &&
         !['mp3', 'wav', 'ogg'].includes(extension)
       ) {
-        status.textContent = 'Erlaubt sind MP3-, WAV- und OGG-Dateien.';
+        status.textContent =
+          'Erlaubt sind MP3-, WAV- und OGG-Dateien.';
         return;
       }
 
@@ -515,11 +537,14 @@
       button.disabled = false;
 
       if (error) {
-        status.textContent = 'Upload fehlgeschlagen: ' + error.message;
+        status.textContent =
+          'Upload fehlgeschlagen: ' + error.message;
         return;
       }
 
-      status.textContent = 'Musik wurde erfolgreich hochgeladen!';
+      status.textContent =
+        'Musik wurde erfolgreich hochgeladen!';
+
       fileInput.value = '';
 
       await loadPlaylist();
@@ -528,7 +553,8 @@
     async function loadPlaylist() {
       const playlist = document.getElementById('playlist');
 
-      playlist.innerHTML = '<p class="status">Playlist wird geladen ...</p>';
+      playlist.innerHTML =
+        '<p class="status">Playlist wird geladen ...</p>';
 
       const { data, error } = await db.storage
         .from(BUCKET)
@@ -554,6 +580,7 @@
 
       if (files.length === 0) {
         songs = [];
+
         playlist.innerHTML =
           '<p class="status">Noch keine Musik vorhanden.</p>';
         return;
@@ -598,6 +625,7 @@
 
         const playButton = document.createElement('button');
         playButton.textContent = '▶ Abspielen';
+
         playButton.addEventListener('click', () => {
           playSong(index);
         });
@@ -635,7 +663,9 @@
         return;
       }
 
-      const nextIndex = (currentSongIndex + 1) % songs.length;
+      const nextIndex =
+        (currentSongIndex + 1) % songs.length;
+
       playSong(nextIndex);
     }
 
