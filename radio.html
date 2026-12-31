@@ -29,7 +29,6 @@
       margin: 0 auto;
     }
 
-    /* FallenAngels Banner */
     .banner-container {
       width: 100%;
       max-width: 850px;
@@ -132,6 +131,15 @@
       cursor: not-allowed;
     }
 
+    .delete-button {
+      background: #350d13;
+      border-color: #9c3d49;
+    }
+
+    .delete-button:hover {
+      background: #a51f30;
+    }
+
     .status {
       color: #d8aaaa;
       font-size: 12px;
@@ -162,6 +170,12 @@
       flex-shrink: 0;
       margin: 0;
       padding: 8px 12px;
+    }
+
+    .song-buttons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     audio {
@@ -220,6 +234,11 @@
       .song-name {
         width: 100%;
       }
+
+      .song-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+      }
     }
   </style>
 </head>
@@ -227,7 +246,7 @@
 <body>
   <div class="container">
 
-    <!-- Neuer FallenAngels Banner -->
+    <!-- FallenAngels Banner -->
     <div class="banner-container">
       <img
         src="banner2.png"
@@ -426,6 +445,7 @@
       message.textContent = 'Erfolgreich angemeldet.';
 
       await updateTeamView(data.user);
+      await loadPlaylist();
     }
 
     async function logout() {
@@ -438,6 +458,7 @@
       }
 
       await updateTeamView(null);
+      await loadPlaylist();
 
       document.getElementById('authMessage').textContent =
         'Du wurdest abgemeldet.';
@@ -556,6 +577,9 @@
       playlist.innerHTML =
         '<p class="status">Playlist wird geladen ...</p>';
 
+      const { data: userData } = await db.auth.getUser();
+      const isTeam = !!userData.user && userData.user.id === TEAM_UID;
+
       const { data, error } = await db.storage
         .from(BUCKET)
         .list('', {
@@ -580,6 +604,7 @@
 
       if (files.length === 0) {
         songs = [];
+        currentSongIndex = -1;
 
         playlist.innerHTML =
           '<p class="status">Noch keine Musik vorhanden.</p>';
@@ -623,6 +648,9 @@
         name.className = 'song-name';
         name.textContent = song.title;
 
+        const buttons = document.createElement('div');
+        buttons.className = 'song-buttons';
+
         const playButton = document.createElement('button');
         playButton.textContent = '▶ Abspielen';
 
@@ -630,11 +658,81 @@
           playSong(index);
         });
 
+        buttons.appendChild(playButton);
+
+        if (isTeam) {
+          const deleteButton = document.createElement('button');
+          deleteButton.textContent = '✖ Löschen';
+          deleteButton.className = 'delete-button';
+
+          deleteButton.addEventListener('click', () => {
+            deleteSong(song.name);
+          });
+
+          buttons.appendChild(deleteButton);
+        }
+
         item.appendChild(name);
-        item.appendChild(playButton);
+        item.appendChild(buttons);
 
         playlist.appendChild(item);
       });
+    }
+
+    async function deleteSong(filename) {
+      const { data: userData, error: userError } = await db.auth.getUser();
+
+      if (
+        userError ||
+        !userData.user ||
+        userData.user.id !== TEAM_UID
+      ) {
+        alert('Nur das FallenAngels-Team darf Musik löschen.');
+        return;
+      }
+
+      const confirmed = confirm(
+        'Möchtest du dieses Lied wirklich dauerhaft löschen?\n\n' +
+        formatSongName(filename)
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      const status = document.getElementById('nowPlaying');
+
+      const currentSong = songs[currentSongIndex];
+      const isCurrentSong = currentSong && currentSong.name === filename;
+
+      const { error } = await db.storage
+        .from(BUCKET)
+        .remove([filename]);
+
+      if (error) {
+        alert('Das Lied konnte nicht gelöscht werden: ' + error.message);
+        return;
+      }
+
+      if (isCurrentSong) {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+
+        currentSongIndex = -1;
+        status.textContent = 'Das abgespielte Lied wurde gelöscht.';
+      }
+
+      await loadPlaylist();
+
+      if (!isCurrentSong && currentSong) {
+        currentSongIndex = songs.findIndex(
+          song => song.name === currentSong.name
+        );
+      }
+
+      document.getElementById('uploadStatus').textContent =
+        'Das Lied wurde erfolgreich gelöscht.';
     }
 
     function playSong(index) {
@@ -675,6 +773,7 @@
 
     db.auth.onAuthStateChange(() => {
       updateTeamView();
+      loadPlaylist();
     });
 
     async function initializeRadio() {
