@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -8,7 +7,6 @@
   <title>FallenAngels – KI Radio Bielefeld</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -26,18 +24,31 @@
     }
 
     .container {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto;
+    }
+
+    /* Banner */
+    .banner-container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto 28px;
+      padding: 8px;
+      background: linear-gradient(135deg, #241416, #080808, #241416);
+      border: 1px solid #633b3b;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(120, 25, 25, 0.2);
     }
 
     .radio-banner {
       display: block;
       width: 100%;
-      max-width: 740px;
-      max-height: 260px;
+      max-height: 300px;
       height: auto;
       object-fit: contain;
-      margin: 0 auto 15px;
+      object-position: center;
+      border-radius: 8px;
+      margin: 0 auto;
     }
 
     h1, h2, h3 {
@@ -176,9 +187,15 @@
         padding: 15px 10px 30px;
       }
 
+      .banner-container {
+        padding: 5px;
+        margin-bottom: 22px;
+        border-radius: 10px;
+      }
+
       .radio-banner {
-        max-height: 190px;
-        max-width: 100%;
+        max-height: 220px;
+        border-radius: 6px;
       }
 
       .subtitle {
@@ -208,9 +225,11 @@
 <body>
   <div class="container">
 
-    <img src="banner.png"
-         alt="FallenAngels Banner mit Flügeln"
-         class="radio-banner">
+    <div class="banner-container">
+      <img src="banner.png"
+           alt="FallenAngels Banner mit Flügeln"
+           class="radio-banner">
+    </div>
 
     <div class="subtitle">KI RADIO BIELEFELD</div>
 
@@ -293,10 +312,6 @@
       <button onclick="playNextSong()">
         Nächster Song
       </button>
-
-      <button onclick="announceRadio()">
-        📢 Radio-Durchsage
-      </button>
     </div>
 
     <div class="panel">
@@ -315,11 +330,8 @@
 
   <script>
     const SUPABASE_URL = 'https://jouzrmuomffqtgeyggkv.supabase.co';
-
     const SUPABASE_KEY = 'sb_publishable_d-UCXEnc0uTD4qz49hPjzg_ij6XWFyA';
-
     const TEAM_UID = 'dd5deb1e-556e-4579-b8a9-59cdec55023d';
-
     const BUCKET = 'radio-songs';
 
     const db = window.supabase.createClient(
@@ -361,13 +373,6 @@
       speak(
         'Herzlich willkommen bei FallenAngels und beim KI Radio Bielefeld. ' +
         'Schön, dass du bei uns bist. Mach es dir gemütlich und genieße unsere Musik!'
-      );
-    }
-
-    function announceRadio() {
-      speak(
-        'Du hörst FallenAngels KI Radio Bielefeld. ' +
-        'Wir wünschen dir gute Unterhaltung und eine schöne Zeit mit unserer Musik!'
       );
     }
 
