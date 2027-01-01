@@ -108,6 +108,42 @@
       font-weight: bold;
     }
 
+    /* Team-Online-Anzeige */
+    .team-presence {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 auto 20px;
+      padding: 11px 18px;
+      background: #151111;
+      border: 1px solid #633b3b;
+      border-radius: 10px;
+      color: #d8aaaa;
+      font-size: 13px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 14px rgba(120, 25, 25, 0.15);
+    }
+
+    .presence-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #888;
+      box-shadow: 0 0 7px rgba(150, 150, 150, 0.4);
+      flex-shrink: 0;
+    }
+
+    .team-presence.online .presence-dot {
+      background: #36c879;
+      box-shadow: 0 0 9px rgba(54, 200, 121, 0.8);
+    }
+
+    .team-presence.offline .presence-dot {
+      background: #a64b55;
+      box-shadow: 0 0 8px rgba(166, 75, 85, 0.5);
+    }
+
     input {
       display: block;
       width: 100%;
@@ -317,6 +353,12 @@
       <div class="visitor-number" id="radioVisitorCount">000000</div>
     </div>
 
+    <!-- Team-Online-Status -->
+    <div id="teamPresence" class="team-presence">
+      <span class="presence-dot"></span>
+      <span id="teamPresenceText">Team-Status wird geladen ...</span>
+    </div>
+
     <div class="subtitle">KI RADIO BIELEFELD</div>
 
     <a
@@ -473,7 +515,102 @@
     let songs = [];
     let currentSongIndex = -1;
 
+    let presenceChannel = null;
+    let presenceReady = false;
+
     const audioPlayer = document.getElementById('audioPlayer');
+
+    // Team-Online-Anzeige aktualisieren
+    function renderTeamPresence() {
+      const box = document.getElementById('teamPresence');
+      const text = document.getElementById('teamPresenceText');
+
+      if (!presenceReady || !presenceChannel) {
+        box.classList.remove('online', 'offline');
+        text.textContent = 'Team-Status momentan nicht verfügbar';
+        return;
+      }
+
+      const presenceState = presenceChannel.presenceState();
+      const teamEntries = presenceState[TEAM_UID] || [];
+
+      const isOnline = teamEntries.length > 0;
+
+      box.classList.toggle('online', isOnline);
+      box.classList.toggle('offline', !isOnline);
+
+      text.textContent = isOnline
+        ? 'Ein Teammitglied ist online'
+        : 'Aktuell ist niemand vom Team online';
+    }
+
+    // Team-Anwesenheit bei Supabase melden
+    async function updateTeamPresence(user) {
+      if (!presenceChannel || !presenceReady) {
+        return;
+      }
+
+      const isTeam = !!user && user.id === TEAM_UID;
+
+      try {
+        if (isTeam) {
+          await presenceChannel.track({
+            user_id: TEAM_UID,
+            online_at: new Date().toISOString()
+          });
+        } else {
+          await presenceChannel.untrack();
+        }
+
+        renderTeamPresence();
+
+      } catch (error) {
+        console.error('Team-Status konnte nicht aktualisiert werden:', error);
+      }
+    }
+
+    // Verbindung für den Live-Status einrichten
+    function initializeTeamPresence() {
+      presenceChannel = db.channel(
+        'fallenangels-team-online',
+        {
+          config: {
+            presence: {
+              key: TEAM_UID
+            }
+          }
+        }
+      );
+
+      presenceChannel
+        .on('presence', { event: 'sync' }, () => {
+          renderTeamPresence();
+        })
+        .on('presence', { event: 'join' }, () => {
+          renderTeamPresence();
+        })
+        .on('presence', { event: 'leave' }, () => {
+          renderTeamPresence();
+        })
+        .subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            presenceReady = true;
+
+            const { data } = await db.auth.getUser();
+
+            await updateTeamPresence(data.user);
+            renderTeamPresence();
+
+          } else if (
+            status === 'CHANNEL_ERROR' ||
+            status === 'TIMED_OUT' ||
+            status === 'CLOSED'
+          ) {
+            presenceReady = false;
+            renderTeamPresence();
+          }
+        });
+    }
 
     // Radio-Besucherzähler
     async function countRadioVisitor() {
@@ -535,6 +672,7 @@
       message.textContent = 'Erfolgreich angemeldet.';
 
       await updateTeamView(data.user);
+      await updateTeamPresence(data.user);
       await loadPlaylist();
     }
 
@@ -547,6 +685,7 @@
         return;
       }
 
+      await updateTeamPresence(null);
       await updateTeamView(null);
       await loadPlaylist();
 
@@ -861,8 +1000,11 @@
       playNextSong();
     });
 
-    db.auth.onAuthStateChange(() => {
-      updateTeamView();
+    db.auth.onAuthStateChange((event, session) => {
+      const user = session ? session.user : null;
+
+      updateTeamView(user);
+      updateTeamPresence(user);
       loadPlaylist();
     });
 
@@ -872,6 +1014,10 @@
       await loadPlaylist();
     }
 
+    // Live-Team-Status starten
+    initializeTeamPresence();
+
+    // Radio starten
     initializeRadio();
   </script>
 </body>
