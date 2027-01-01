@@ -108,13 +108,13 @@
       font-weight: bold;
     }
 
-    /* Team-Online-Anzeige */
+    /* Live-Anzeigen */
     .team-presence {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      margin: 0 auto 20px;
+      margin: 0 5px 20px;
       padding: 11px 18px;
       background: #151111;
       border: 1px solid #633b3b;
@@ -347,16 +347,22 @@
       >
     </div>
 
-    <!-- Besucherzähler -->
+    <!-- Bisheriger Besucherzähler: gesamte Besuche -->
     <div class="visitor-counter">
-      <div class="visitor-label">RADIO-BESUCHER</div>
+      <div class="visitor-label">RADIO-BESUCHE GESAMT</div>
       <div class="visitor-number" id="radioVisitorCount">000000</div>
     </div>
 
-    <!-- Team-Online-Status -->
+    <!-- Team online -->
     <div id="teamPresence" class="team-presence">
       <span class="presence-dot"></span>
       <span id="teamPresenceText">Team-Status wird geladen ...</span>
+    </div>
+
+    <!-- Radio-Besucher gerade online -->
+    <div id="listenerPresence" class="team-presence">
+      <span class="presence-dot"></span>
+      <span id="listenerPresenceText">Online-Besucher werden geladen ...</span>
     </div>
 
     <div class="subtitle">KI RADIO BIELEFELD</div>
@@ -518,6 +524,15 @@
     let presenceChannel = null;
     let presenceReady = false;
 
+    let listenerChannel = null;
+    let listenerReady = false;
+
+    // Eindeutige Kennung für diesen Browser-Tab
+    const listenerKey = 'listener-' +
+      (window.crypto && crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(36).slice(2));
+
     const audioPlayer = document.getElementById('audioPlayer');
 
     // Team-Online-Anzeige aktualisieren
@@ -533,15 +548,14 @@
 
       const presenceState = presenceChannel.presenceState();
       const teamEntries = presenceState[TEAM_UID] || [];
+      const count = teamEntries.length;
 
-      const isOnline = teamEntries.length > 0;
+      box.classList.toggle('online', count > 0);
+      box.classList.toggle('offline', count === 0);
 
-      box.classList.toggle('online', isOnline);
-      box.classList.toggle('offline', !isOnline);
-
-      text.textContent = isOnline
-        ? 'Ein Teammitglied ist online'
-        : 'Aktuell ist niemand vom Team online';
+      text.textContent = count === 1
+        ? '1 Team-Verbindung online'
+        : count + ' Team-Verbindungen online';
     }
 
     // Team-Anwesenheit bei Supabase melden
@@ -569,7 +583,7 @@
       }
     }
 
-    // Verbindung für den Live-Status einrichten
+    // Verbindung für den Live-Team-Status einrichten
     function initializeTeamPresence() {
       presenceChannel = db.channel(
         'fallenangels-team-online',
@@ -612,7 +626,97 @@
         });
     }
 
-    // Radio-Besucherzähler
+    // Anzeige der aktuell verbundenen Radio-Besucher
+    function renderListenerPresence() {
+      const box = document.getElementById('listenerPresence');
+      const text = document.getElementById('listenerPresenceText');
+
+      if (!listenerReady || !listenerChannel) {
+        box.classList.remove('online', 'offline');
+        text.textContent = 'Online-Besucher momentan nicht verfügbar';
+        return;
+      }
+
+      const state = listenerChannel.presenceState();
+      const count = Object.keys(state).length;
+
+      box.classList.toggle('online', count > 0);
+      box.classList.toggle('offline', count === 0);
+
+      text.textContent = count === 1
+        ? '1 Radio-Besucher gerade online'
+        : count + ' Radio-Besucher gerade online';
+    }
+
+    // Besucher-Verbindung melden
+    async function updateListenerPresence(user) {
+      if (!listenerChannel || !listenerReady) {
+        return;
+      }
+
+      const isTeam = !!user && user.id === TEAM_UID;
+
+      try {
+        if (isTeam) {
+          await listenerChannel.untrack();
+        } else {
+          await listenerChannel.track({
+            type: 'radio-visitor',
+            connected_at: new Date().toISOString()
+          });
+        }
+
+        renderListenerPresence();
+
+      } catch (error) {
+        console.error('Besucher-Status konnte nicht aktualisiert werden:', error);
+      }
+    }
+
+    // Live-Verbindung für Radio-Besucher starten
+    function initializeListenerPresence() {
+      listenerChannel = db.channel(
+        'fallenangels-radio-listeners',
+        {
+          config: {
+            presence: {
+              key: listenerKey
+            }
+          }
+        }
+      );
+
+      listenerChannel
+        .on('presence', { event: 'sync' }, () => {
+          renderListenerPresence();
+        })
+        .on('presence', { event: 'join' }, () => {
+          renderListenerPresence();
+        })
+        .on('presence', { event: 'leave' }, () => {
+          renderListenerPresence();
+        })
+        .subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            listenerReady = true;
+
+            const { data } = await db.auth.getUser();
+
+            await updateListenerPresence(data.user);
+            renderListenerPresence();
+
+          } else if (
+            status === 'CHANNEL_ERROR' ||
+            status === 'TIMED_OUT' ||
+            status === 'CLOSED'
+          ) {
+            listenerReady = false;
+            renderListenerPresence();
+          }
+        });
+    }
+
+    // Radio-Besucherzähler: gesamte Besuche
     async function countRadioVisitor() {
       const counter = document.getElementById('radioVisitorCount');
 
@@ -673,6 +777,7 @@
 
       await updateTeamView(data.user);
       await updateTeamPresence(data.user);
+      await updateListenerPresence(data.user);
       await loadPlaylist();
     }
 
@@ -686,6 +791,7 @@
       }
 
       await updateTeamPresence(null);
+      await updateListenerPresence(null);
       await updateTeamView(null);
       await loadPlaylist();
 
@@ -1005,6 +1111,7 @@
 
       updateTeamView(user);
       updateTeamPresence(user);
+      updateListenerPresence(user);
       loadPlaylist();
     });
 
@@ -1014,8 +1121,9 @@
       await loadPlaylist();
     }
 
-    // Live-Team-Status starten
+    // Beide Live-Anzeigen starten
     initializeTeamPresence();
+    initializeListenerPresence();
 
     // Radio starten
     initializeRadio();
